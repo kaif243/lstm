@@ -1,28 +1,42 @@
 import os
-import numpy as np
 
-from tensorflow.keras.models import Sequential
+from tensorflow.keras.models import (
+    Sequential,
+    load_model
+)
+
 from tensorflow.keras.layers import (
     LSTM,
     Dense
 )
-from tensorflow.keras.models import load_model
 
 def train_model(
     X_train,
     y_train
 ):
 
+    model_path = (
+        "model/lstm_model.keras"
+    )
+
+    # Load existing model
     if os.path.exists(
-        "model/lstm_model.h5"
+        model_path
     ):
 
-        model = load_model(
-            "model/lstm_model.h5"
-        )
+        try:
 
-        return model
+            model = load_model(
+                model_path
+            )
 
+            return model
+
+        except Exception:
+
+            pass
+
+    # Create model
     model = Sequential()
 
     model.add(
@@ -37,12 +51,14 @@ def train_model(
     )
 
     model.add(
-        Dense(1)
+        Dense(
+            1
+        )
     )
 
     model.compile(
         optimizer="adam",
-        loss="mse"
+        loss="mean_squared_error"
     )
 
     model.fit(
@@ -50,11 +66,12 @@ def train_model(
         y_train,
         epochs=5,
         batch_size=32,
-        verbose=0
+        verbose=1
     )
 
-    model = load_model(
-    "model/lstm_model.keras"
-)
+    # Save model
+    model.save(
+        model_path
+    )
 
     return model
