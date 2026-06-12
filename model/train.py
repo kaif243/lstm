@@ -1,9 +1,4 @@
-import os
-
-from tensorflow.keras.models import (
-    Sequential,
-    load_model
-)
+from tensorflow.keras.models import Sequential
 
 from tensorflow.keras.layers import (
     LSTM,
@@ -15,28 +10,6 @@ def train_model(
     y_train
 ):
 
-    model_path = (
-        "model/lstm_model.keras"
-    )
-
-    # Load existing model
-    if os.path.exists(
-        model_path
-    ):
-
-        try:
-
-            model = load_model(
-                model_path
-            )
-
-            return model
-
-        except Exception:
-
-            pass
-
-    # Create model
     model = Sequential()
 
     model.add(
@@ -66,12 +39,7 @@ def train_model(
         y_train,
         epochs=5,
         batch_size=32,
-        verbose=1
-    )
-
-    # Save model
-    model.save(
-        model_path
+        verbose=0
     )
 
     return model
